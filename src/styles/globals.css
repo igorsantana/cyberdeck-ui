@@ -12,85 +12,186 @@
   }
 }
 
-/* ── Cyberdeck utilities ───────────────────────────────────── */
+/* ── Motion keyframes ──────────────────────────────────────── */
 
-@keyframes neon-flicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% {
-    opacity: 1;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
-  20%, 24%, 55% {
-    opacity: 0.45;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    border-color: hsl(var(--border) / 0.4);
+  }
+  to {
+    opacity: 1;
+    border-color: hsl(var(--border));
   }
 }
 
 @keyframes glow-breathe {
   0%, 100% {
-    box-shadow: 0 0 8px hsl(var(--accent) / 0.35);
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--primary) / 0.25),
+      0 0 6px hsl(var(--primary) / 0.12);
   }
   50% {
     box-shadow:
-      0 0 22px hsl(var(--accent) / 0.7),
-      0 0 44px hsl(var(--accent) / 0.2);
+      inset 0 0 0 1px hsl(var(--primary) / 0.45),
+      0 0 12px hsl(var(--primary) / 0.2);
   }
 }
 
-@keyframes live-ring {
-  0% {
-    transform: scale(1);
+@keyframes pulse-soft {
+  0%, 100% {
     opacity: 0.75;
   }
-  75%, 100% {
-    transform: scale(2.6);
-    opacity: 0;
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
   }
 }
 
 @keyframes scanline-sweep {
   0% {
-    transform: translateY(-100%);
+    background-position: -120% bottom;
   }
   100% {
-    transform: translateY(100vh);
+    background-position: 220% bottom;
   }
 }
 
-@keyframes pulse-scan {
-  0%, 100% {
-    opacity: 0.35;
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
   }
-  50% {
-    opacity: 0.85;
+  100% {
+    background-position: 200% 0;
   }
 }
 
-.neon-edge {
-  box-shadow:
-    inset 0 0 0 1px hsl(var(--accent) / 0.35),
-    0 0 12px hsl(var(--accent) / 0.15);
-}
+/* ── Component utilities ───────────────────────────────────── */
 
-.neon-edge-primary {
-  box-shadow:
-    inset 0 0 0 1px hsl(var(--primary) / 0.4),
-    0 0 10px hsl(var(--primary) / 0.2);
-}
+@layer components {
+  .animate-fade-in {
+    animation: fade-in 250ms ease-out both;
+  }
 
-.neon-flicker {
-  animation: neon-flicker 4s infinite;
-}
+  .animate-pane-in {
+    animation: pane-in 200ms ease-out both;
+  }
 
-.scanline::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    hsl(var(--accent) / 0.04) 50%,
-    transparent 100%
-  );
-  animation: scanline-sweep 8s linear infinite;
+  .animate-stagger-in > * {
+    animation: fade-in 250ms ease-out both;
+  }
+
+  .animate-stagger-in > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  .animate-stagger-in > *:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .animate-stagger-in > *:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  .animate-stagger-in > *:nth-child(4) {
+    animation-delay: 120ms;
+  }
+  .animate-stagger-in > *:nth-child(5) {
+    animation-delay: 160ms;
+  }
+  .animate-stagger-in > *:nth-child(6) {
+    animation-delay: 200ms;
+  }
+  .animate-stagger-in > *:nth-child(n + 7) {
+    animation-delay: 240ms;
+  }
+
+  .hover-lift {
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-1px);
+    border-color: hsl(var(--foreground) / 0.22);
+  }
+
+  .active-press:active {
+    transform: translateY(1px);
+  }
+
+  .pulse-soft {
+    animation: pulse-soft 2.5s ease-in-out infinite;
+  }
+
+  .glow-breathe {
+    animation: glow-breathe 3s ease-in-out infinite;
+  }
+
+  .neon-edge {
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--primary) / 0.35),
+      0 0 8px hsl(var(--primary) / 0.15);
+  }
+
+  .neon-edge-accent {
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--accent) / 0.35),
+      0 0 8px hsl(var(--accent) / 0.12);
+  }
+
+  .scanline {
+    position: relative;
+    border-bottom: 1px solid transparent;
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      hsl(var(--accent) / 0.12),
+      transparent
+    );
+    background-size: 40% 1px;
+    background-repeat: no-repeat;
+    background-position: -120% bottom;
+    animation: scanline-sweep 8s ease-in-out infinite;
+  }
+
+  .pulse-scan {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pulse-scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--primary) / 0.2),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    pointer-events: none;
+  }
 }
 
 .cyber-scrollbar::-webkit-scrollbar {
@@ -108,10 +209,27 @@
 }
 
 .cyber-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--accent) / 0.6);
+  background: hsl(var(--accent) / 0.55);
 }
 
 ::selection {
-  background: hsl(var(--accent) / 0.35);
+  background: hsl(var(--accent) / 0.25);
   color: hsl(var(--foreground));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-pane-in,
+  .animate-stagger-in > *,
+  .pulse-soft,
+  .glow-breathe,
+  .scanline,
+  .pulse-scan::after {
+    animation: none !important;
+  }
+
+  .hover-lift:hover,
+  .active-press:active {
+    transform: none;
+  }
 }

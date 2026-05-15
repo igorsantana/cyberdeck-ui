@@ -1,13 +1,13 @@
 import { cva } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         tactile:
-          "bg-primary text-primary-foreground shadow-[inset_0_2px_0_hsl(var(--primary)/0.35),inset_0_-2px_0_hsl(0_0%_0%/0.25),0_1px_2px_hsl(0_0%_0%/0.3)] hover:bg-primary/95 active:shadow-[inset_0_3px_6px_hsl(0_0%_0%/0.35)] active:translate-y-px",
+          "active-press bg-primary text-primary-foreground shadow-[inset_0_2px_0_hsl(var(--primary)/0.35),inset_0_-2px_0_hsl(0_0%_0%/0.15),0_1px_2px_hsl(0_0%_0%/0.12)] hover:bg-primary/95 active:shadow-[inset_0_3px_6px_hsl(0_0%_0%/0.2)]",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline:

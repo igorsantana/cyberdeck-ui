@@ -33,7 +33,7 @@ export function AppShell({
               {toolbar}
             </header>
           ) : null}
-          <main className="relative flex-1 overflow-auto cyber-scrollbar dark">
+          <main className="relative flex-1 overflow-auto cyber-scrollbar bg-background text-foreground">
             {children}
           </main>
         </div>
