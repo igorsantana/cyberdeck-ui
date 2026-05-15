@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cyberdeck",
+  "homepage": "https://github.com/igorsantana/cyberdeck-ui",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Cyberdeck button with tactile orange variant",
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/button-variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pane",
+      "type": "registry:ui",
+      "title": "Pane",
+      "description": "Flat bordered pane — no card elevation",
+      "files": [
+        {
+          "path": "src/components/layout/pane.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "AppShell",
+      "description": "Beige chassis wrapper with dark content inset",
+      "files": [
+        {
+          "path": "src/components/layout/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
