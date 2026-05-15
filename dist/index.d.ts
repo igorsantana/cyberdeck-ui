@@ -69,8 +69,9 @@ type PaneProps = React.HTMLAttributes<HTMLDivElement> & {
     header?: React.ReactNode;
     footer?: React.ReactNode;
     inset?: boolean;
+    contentClassName?: string;
 };
-declare function Pane({ className, header, footer, inset, children, ...props }: PaneProps): react_jsx_runtime.JSX.Element;
+declare function Pane({ className, header, footer, inset, contentClassName, children, ...props }: PaneProps): react_jsx_runtime.JSX.Element;
 
 type AppShellProps = React.HTMLAttributes<HTMLDivElement> & {
     sidebar?: React.ReactNode;

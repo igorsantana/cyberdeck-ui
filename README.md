@@ -52,10 +52,17 @@ Add `class="dark"` on `<html>` for the charcoal screen theme.
 @import "@cyberdeck/ui/styles.css";
 ```
 
-```ts
-// next.config.ts
-const nextConfig = {
+```js
+// next.config.mjs — turbopack.root required when using file: or github: deps
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export default {
   transpilePackages: ["@cyberdeck/ui"],
+  experimental: { externalDir: true },
+  turbopack: { root: path.resolve(__dirname, "..") },
 };
 ```
 

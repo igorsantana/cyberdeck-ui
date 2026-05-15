@@ -391,6 +391,7 @@ function Pane({
   header,
   footer,
   inset = false,
+  contentClassName,
   children,
   ...props
 }) {
@@ -405,7 +406,7 @@ function Pane({
       ...props,
       children: [
         header ? /* @__PURE__ */ jsx12("header", { className: "border-b border-border px-4 py-3", children: header }) : null,
-        /* @__PURE__ */ jsx12("div", { className: "flex-1 p-4", children }),
+        /* @__PURE__ */ jsx12("div", { className: cn("flex-1 p-4", contentClassName), children }),
         footer ? /* @__PURE__ */ jsx12("footer", { className: "border-t border-border px-4 py-3", children: footer }) : null
       ]
     }

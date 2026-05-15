@@ -19,5 +19,4 @@ export default defineConfig({
       js: '"use client";',
     };
   },
-  onSuccess: "node scripts/copy-assets.mjs",
 });

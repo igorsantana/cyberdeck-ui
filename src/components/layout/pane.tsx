@@ -5,6 +5,7 @@ export type PaneProps = React.HTMLAttributes<HTMLDivElement> & {
   header?: React.ReactNode;
   footer?: React.ReactNode;
   inset?: boolean;
+  contentClassName?: string;
 };
 
 export function Pane({
@@ -12,6 +13,7 @@ export function Pane({
   header,
   footer,
   inset = false,
+  contentClassName,
   children,
   ...props
 }: PaneProps) {
@@ -27,7 +29,7 @@ export function Pane({
       {header ? (
         <header className="border-b border-border px-4 py-3">{header}</header>
       ) : null}
-      <div className="flex-1 p-4">{children}</div>
+      <div className={cn("flex-1 p-4", contentClassName)}>{children}</div>
       {footer ? (
         <footer className="border-t border-border px-4 py-3">{footer}</footer>
       ) : null}
