@@ -32,5 +32,3 @@ export { Pane, type PaneProps } from "./components/layout/pane";
 export { AppShell, type AppShellProps } from "./components/layout/app-shell";
 export { Sidebar, type SidebarProps, type SidebarItem } from "./components/layout/sidebar";
 export { Toolbar, type ToolbarProps } from "./components/layout/toolbar";
-
-export { default as tailwindPreset } from "./tailwind/preset-v3";
