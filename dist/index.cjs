@@ -80,12 +80,12 @@ var import_react_slot = require("@radix-ui/react-slot");
 // src/components/ui/button-variants.ts
 var import_class_variance_authority = require("class-variance-authority");
 var buttonVariants = (0, import_class_variance_authority.cva)(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        tactile: "bg-primary text-primary-foreground shadow-[inset_0_2px_0_hsl(var(--primary)/0.35),inset_0_-2px_0_hsl(0_0%_0%/0.25),0_1px_2px_hsl(0_0%_0%/0.3)] hover:bg-primary/95 active:shadow-[inset_0_3px_6px_hsl(0_0%_0%/0.35)] active:translate-y-px",
+        tactile: "active-press bg-primary text-primary-foreground shadow-[inset_0_2px_0_hsl(var(--primary)/0.35),inset_0_-2px_0_hsl(0_0%_0%/0.15),0_1px_2px_hsl(0_0%_0%/0.12)] hover:bg-primary/95 active:shadow-[inset_0_3px_6px_hsl(0_0%_0%/0.2)]",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline: "border border-input bg-background hover:bg-accent/10 hover:text-accent-foreground",
         ghost: "hover:bg-accent/10 hover:text-accent",
@@ -465,8 +465,8 @@ function Pane({
     "section",
     {
       className: cn(
-        "flex flex-col rounded-md border border-border bg-background shadow-none",
-        inset && "bg-muted/40",
+        "flex flex-col rounded-md border border-border bg-card shadow-none transition-colors duration-200 animate-pane-in",
+        inset && "bg-muted",
         className
       ),
       ...props,
@@ -500,7 +500,7 @@ function AppShell({
         sidebar ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("aside", { className: "flex w-56 shrink-0 flex-col border-r border-border bg-chassis/30 md:w-60", children: sidebar }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col", children: [
           toolbar ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("header", { className: "shrink-0 border-b border-border px-4 py-2", children: toolbar }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("main", { className: "relative flex-1 overflow-auto cyber-scrollbar dark", children })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("main", { className: "relative flex-1 overflow-auto cyber-scrollbar bg-background text-foreground", children })
         ] })
       ] })
     }
@@ -529,8 +529,8 @@ function Sidebar({
             type: "button",
             onClick: item.onClick,
             className: cn(
-              "flex w-full items-center gap-2 rounded-md border border-transparent px-3 py-2 text-left text-sm transition-colors",
-              item.active ? "border-border bg-background text-accent" : "text-foreground/80 hover:bg-background/50 hover:text-foreground"
+              "flex w-full items-center gap-2 rounded-md border border-transparent px-3 py-2 text-left text-sm transition-all duration-200",
+              item.active ? "neon-edge border-border bg-card text-accent" : "text-foreground/80 hover:bg-card/80 hover:text-foreground"
             ),
             children: [
               item.icon ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "shrink-0 opacity-80", children: item.icon }) : null,

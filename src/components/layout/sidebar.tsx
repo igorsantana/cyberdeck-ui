@@ -39,10 +39,10 @@ export function Sidebar({
               type="button"
               onClick={item.onClick}
               className={cn(
-                "flex w-full items-center gap-2 rounded-md border border-transparent px-3 py-2 text-left text-sm transition-colors",
+                "flex w-full items-center gap-2 rounded-md border border-transparent px-3 py-2 text-left text-sm transition-all duration-200",
                 item.active
-                  ? "border-border bg-background text-accent"
-                  : "text-foreground/80 hover:bg-background/50 hover:text-foreground",
+                  ? "neon-edge border-border bg-card text-accent"
+                  : "text-foreground/80 hover:bg-card/80 hover:text-foreground",
               )}
             >
               {item.icon ? (

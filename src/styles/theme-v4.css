@@ -37,7 +37,7 @@
   --accent-hover: hsl(var(--primary) / 0.85);
   --accent-muted: hsl(var(--primary) / 0.15);
   --accent-glow: hsl(var(--primary) / 0.3);
-  --success: 142 71% 45%;
+  --success: hsl(142 71% 45%);
   --danger: hsl(var(--destructive));
   --danger-muted: hsl(var(--destructive) / 0.15);
   --info: hsl(var(--accent));

@@ -20,8 +20,8 @@ export function Pane({
   return (
     <section
       className={cn(
-        "flex flex-col rounded-md border border-border bg-background shadow-none",
-        inset && "bg-muted/40",
+        "flex flex-col rounded-md border border-border bg-card shadow-none transition-colors duration-200 animate-pane-in",
+        inset && "bg-muted",
         className,
       )}
       {...props}

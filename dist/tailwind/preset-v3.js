@@ -64,22 +64,37 @@ var preset = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" }
         },
-        "neon-flicker": {
-          "0%, 18%, 22%, 25%, 53%, 57%, 100%": { opacity: "1" },
-          "20%, 24%, 55%": { opacity: "0.45" }
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(4px)" },
+          to: { opacity: "1", transform: "translateY(0)" }
+        },
+        "pane-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" }
+        },
+        "pulse-soft": {
+          "0%, 100%": { opacity: "0.75" },
+          "50%": { opacity: "1" }
         },
         "glow-breathe": {
-          "0%, 100%": { boxShadow: "0 0 8px hsl(var(--accent) / 0.35)" },
+          "0%, 100%": {
+            boxShadow: "inset 0 0 0 1px hsl(var(--primary) / 0.25), 0 0 6px hsl(var(--primary) / 0.12)"
+          },
           "50%": {
-            boxShadow: "0 0 22px hsl(var(--accent) / 0.7), 0 0 44px hsl(var(--accent) / 0.2)"
+            boxShadow: "inset 0 0 0 1px hsl(var(--primary) / 0.45), 0 0 12px hsl(var(--primary) / 0.2)"
           }
         }
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "neon-flicker": "neon-flicker 4s infinite",
+        "fade-in": "fade-in 250ms ease-out both",
+        "pane-in": "pane-in 200ms ease-out both",
+        "pulse-soft": "pulse-soft 2.5s ease-in-out infinite",
         "glow-breathe": "glow-breathe 3s ease-in-out infinite"
+      },
+      transitionDuration: {
+        DEFAULT: "200ms"
       }
     }
   },
